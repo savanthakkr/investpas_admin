@@ -1,13 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import EcommerceMetrics from "../../components/ecommerce/EcommerceMetrics";
-import MonthlySalesChart from "../../components/ecommerce/MonthlySalesChart";
-import StatisticsChart from "../../components/ecommerce/StatisticsChart";
-import MonthlyTarget from "../../components/ecommerce/MonthlyTarget";
-import RecentOrders from "../../components/ecommerce/RecentOrders";
-import DemographicCard from "../../components/ecommerce/DemographicCard";
 import PageMeta from "../../components/common/PageMeta";
-import { getUsers } from "../../services/api.js";
+import { getUsers } from "../../services/admin.service";
 
 export default function Home() {
   const [users, setUsers] = useState([]);
@@ -19,11 +13,8 @@ export default function Home() {
 
   const fetchUsers = async () => {
     try {
-      const response = await getUsers();
-
-      if (response.data.status === "success") {
-        setUsers(response.data.data);
-      }
+      const data = await getUsers();
+      setUsers(data);
     } catch (error) {
       console.log(error);
     }
@@ -32,51 +23,45 @@ export default function Home() {
   return (
     <>
       <PageMeta
-        title="React.js Ecommerce Dashboard | TailAdmin - React.js Admin Dashboard Template"
-        description="This is React.js Ecommerce Dashboard page for TailAdmin - React.js Tailwind CSS Admin Dashboard Template"
+        title="InvestPas Admin"
+        description="Manage users, orders, challenges and trading activity."
       />
-      <div className="mb-6 rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/[0.03]">
-        <h3 className="mb-4 text-lg font-semibold text-gray-800 dark:text-white/90">
-          Users
-        </h3>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {users.map((user) => (
-            <div
-              key={user.id}
-              onClick={() => navigate(`/profile/${user.id}`)}
-              className="cursor-pointer rounded-xl border border-gray-200 p-4 transition hover:bg-gray-50 dark:border-gray-800 dark:hover:bg-white/[0.03]"
-            >
-              <h4 className="font-semibold text-gray-800 dark:text-white/90">
-                {user.dhan_client_name}
-              </h4>
+      <div className="space-y-6 p-6">
+        <div className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/[0.03]">
+          <div className="mb-4 flex items-center justify-between gap-4">
+            <div>
+              <h3 className="text-lg font-semibold text-gray-800 dark:text-white/90">
+                Dashboard
+              </h3>
               <p className="text-sm text-gray-500 dark:text-gray-400">
-                {user.dhan_client_ucc}
+                Manage users, orders, challenges and trading activity.
               </p>
             </div>
-          ))}
-        </div>
-      </div>
-      <div className="grid grid-cols-12 gap-4 md:gap-6">
-        <div className="col-span-12 space-y-6 xl:col-span-7">
-          <EcommerceMetrics />
+            <button
+              type="button"
+              onClick={() => navigate("/admin/users")}
+              className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-600"
+            >
+              View Users
+            </button>
+          </div>
 
-          <MonthlySalesChart />
-        </div>
-
-        <div className="col-span-12 xl:col-span-5">
-          <MonthlyTarget />
-        </div>
-
-        <div className="col-span-12">
-          <StatisticsChart />
-        </div>
-
-        <div className="col-span-12 xl:col-span-5">
-          <DemographicCard />
-        </div>
-
-        <div className="col-span-12 xl:col-span-7">
-          <RecentOrders />
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {users.slice(0, 6).map((user: any) => (
+              <div
+                key={user.id}
+                onClick={() => navigate(`/admin/users/${user.id}`)}
+                className="cursor-pointer rounded-xl border border-gray-200 p-4 transition hover:bg-gray-50 dark:border-gray-800 dark:hover:bg-white/[0.03]"
+              >
+                <h4 className="font-semibold text-gray-800 dark:text-white/90">
+                  {user.dhan_client_name}
+                </h4>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  {user.dhan_client_ucc}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </>

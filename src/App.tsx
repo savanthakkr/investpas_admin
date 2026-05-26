@@ -3,6 +3,8 @@ import SignIn from "./pages/AuthPages/SignIn";
 import SignUp from "./pages/AuthPages/SignUp";
 import NotFound from "./pages/OtherPage/NotFound";
 import UserProfiles from "./pages/UserProfiles";
+import Users from "./pages/Users";
+import UserDetails from "./pages/UserDetails";
 import Videos from "./pages/UiElements/Videos";
 import Images from "./pages/UiElements/Images";
 import Alerts from "./pages/UiElements/Alerts";
@@ -28,6 +30,10 @@ export default function App() {
           {/* Dashboard Layout */}
           <Route element={<AppLayout />}>
             <Route index path="/" element={<Home />} />
+
+            <Route path="/admin/users" element={<Users />} />
+
+            <Route path="/admin/users/:id" element={<UserDetails />} />
 
             {/* Others Page */}
             <Route path="/profile/:id" element={<UserProfiles />} />

@@ -78,17 +78,16 @@ const Header: React.FC<HeaderProps> = ({ onClick, onToggle }) => {
             </svg>
           </button>
 
-          <Link to="/" className="lg:hidden">
+          <Link to="/" className="lg:hidden inline-flex items-center gap-3">
             <img
-              className="dark:hidden"
-              src="./images/logo/logo.svg"
+              src="./images/logo/logo-icon.svg"
               alt="Logo"
+              width={28}
+              height={28}
             />
-            <img
-              className="hidden dark:block"
-              src="./images/logo/logo-dark.svg"
-              alt="Logo"
-            />
+            <span className="font-semibold text-sm text-gray-800 dark:text-white/90">
+              InvestPas Admin
+            </span>
           </Link>
 
           <button
