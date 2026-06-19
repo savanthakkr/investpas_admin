@@ -20,6 +20,8 @@ import Blank from "./pages/Blank";
 import AppLayout from "./layout/AppLayout";
 import { ScrollToTop } from "./components/common/ScrollToTop";
 import Home from "./pages/Dashboard/Home";
+import WebsiteContacts from "./pages/WebsiteContacts";
+import SendNotification from "./pages/SendNotification";
 
 export default function App() {
   return (
@@ -34,6 +36,10 @@ export default function App() {
             <Route path="/admin/users" element={<Users />} />
 
             <Route path="/admin/users/:id" element={<UserDetails />} />
+
+            <Route path="/admin/contacts" element={<WebsiteContacts />} />
+
+            <Route path="/admin/send-notification" element={<SendNotification />} />
 
             {/* Others Page */}
             <Route path="/profile/:id" element={<UserProfiles />} />
